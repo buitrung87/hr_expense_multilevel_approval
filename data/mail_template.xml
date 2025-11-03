@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Approval Request Template -->
+        <record id="email_template_approval_request" model="mail.template">
+            <field name="name">Expense: Approval Request</field>
+            <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
+            <field name="subject">Expense Report Approval Required: ${object.name}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Hello,</p>
+    <p>An expense report requires your approval:</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+        <tr>
+            <td style="padding: 5px;"><strong>Employee:</strong></td>
+            <td style="padding: 5px;">${object.employee_id.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;"><strong>Report:</strong></td>
+            <td style="padding: 5px;">${object.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;"><strong>Total Amount:</strong></td>
+            <td style="padding: 5px;">${object.total_amount} ${object.currency_id.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;"><strong>Submission Date:</strong></td>
+            <td style="padding: 5px;">${format_datetime(object.create_date, dt_format='short')}</td>
+        </tr>
+    </table>
+    <p style="margin: 20px 0;">
+        <a href="${object.get_base_url()}/web#id=${object.id}&amp;model=hr.expense.sheet&amp;view_type=form" 
+           style="background-color: #875A7B; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+            Review Expense Report
+        </a>
+    </p>
+    <p>Thank you,<br/>Odoo Automated System</p>
+</div>
+            </field>
+        </record>
+        
+        <!-- Escalation Template -->
+        <record id="email_template_escalation" model="mail.template">
+            <field name="name">Expense: Escalation Reminder</field>
+            <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
+            <field name="subject">URGENT: Expense Report ${object.name} Awaiting Your Approval</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="color: #d9534f;"><strong>URGENT REMINDER</strong></p>
+    <p>The following expense report has been waiting for your approval for an extended period:</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+        <tr>
+            <td style="padding: 5px;"><strong>Employee:</strong></td>
+            <td style="padding: 5px;">${object.employee_id.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;"><strong>Report:</strong></td>
+            <td style="padding: 5px;">${object.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;"><strong>Total Amount:</strong></td>
+            <td style="padding: 5px;">${object.total_amount} ${object.currency_id.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;"><strong>Waiting Since:</strong></td>
+            <td style="padding: 5px;">${format_datetime(object.last_action_date, dt_format='short')}</td>
+        </tr>
+    </table>
+    <p style="margin: 20px 0;">
+        <a href="${object.get_base_url()}/web#id=${object.id}&amp;model=hr.expense.sheet&amp;view_type=form" 
+           style="background-color: #d9534f; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+            Review Now
+        </a>
+    </p>
+    <p>Please take action as soon as possible.</p>
+</div>
+            </field>
+        </record>
+        
+        <!-- Approved Template -->
+        <record id="email_template_approved" model="mail.template">
+            <field name="name">Expense: Approved</field>
+            <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
+            <field name="subject">Expense Report Approved: ${object.name}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Hello ${object.employee_id.name},</p>
+    <p style="color: #5cb85c;">Your expense report has been approved!</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+        <tr>
+            <td style="padding: 5px;"><strong>Report:</strong></td>
+            <td style="padding: 5px;">${object.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;"><strong>Total Amount:</strong></td>
+            <td style="padding: 5px;">${object.total_amount} ${object.currency_id.name}</td>
+        </tr>
+    </table>
+    <p>Your reimbursement will be processed by the accounting team shortly.</p>
+</div>
+            </field>
+        </record>
+        
+        <!-- Refused Template -->
+        <record id="email_template_refused" model="mail.template">
+            <field name="name">Expense: Refused</field>
+            <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
+            <field name="subject">Expense Report Refused: ${object.name}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Hello ${object.employee_id.name},</p>
+    <p style="color: #d9534f;">Your expense report has been refused.</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+        <tr>
+            <td style="padding: 5px;"><strong>Report:</strong></td>
+            <td style="padding: 5px;">${object.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;"><strong>Total Amount:</strong></td>
+            <td style="padding: 5px;">${object.total_amount} ${object.currency_id.name}</td>
+        </tr>
+    </table>
+    <p>Please check the chatter in the expense report for details and contact your manager if you have questions.</p>
+</div>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_expense_sendback_wizard_form" model="ir.ui.view">
+        <field name="name">expense.sendback.wizard.form</field>
+        <field name="model">expense.sendback.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Request Changes">
+                <div class="alert alert-info" role="alert">
+                    <strong>ℹ️ Info:</strong> This will send the expense report back to the employee for corrections.
+                </div>
+                <group>
+                    <field name="sheet_id" invisible="1"/>
+                    <field name="note" placeholder="Specify what changes or corrections are needed..." required="1"/>
+                </group>
+                <footer>
+                    <button name="action_sendback_confirm" 
+                            string="Send Back for Changes" 
+                            type="object" 
+                            class="btn-primary"
+                            confirm="Are you sure you want to send this expense report back for changes?"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

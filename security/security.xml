@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- General Director Group -->
+    <record id="group_general_director" model="res.groups">
+        <field name="name">General Director</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('hr_expense.group_hr_expense_team_approver'))]"/>
+    </record>
+
+    <!-- Accounting Approver Group -->
+    <record id="group_accounting_approver" model="res.groups">
+        <field name="name">Accounting Approver</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="comment">Users in this group can be assigned as accounting approvers for expense reports.</field>
+    </record>
+    
+    <!-- Record Rules -->
+    <!-- Approvers can view if they are in approver_ids or they are the creator -->
+    <record id="expense_sheet_approver_rule" model="ir.rule">
+        <field name="name">Expense Sheet: Approvers</field>
+        <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
+        <field name="domain_force">[
+            '|',
+            ('employee_id.user_id', '=', user.id),
+            ('approver_ids', 'in', [user.id])
+        ]</field>
+        <field name="groups" eval="[(4, ref('hr_expense.group_hr_expense_user'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+    
+    <!-- Approvers can write if they are in approver_ids -->
+    <record id="expense_sheet_approver_write_rule" model="ir.rule">
+        <field name="name">Expense Sheet: Approvers Write</field>
+        <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
+        <field name="domain_force">[('approver_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('hr_expense.group_hr_expense_team_approver')), (4, ref('hr_expense_multilevel_approval.group_accounting_approver'))]"/>
+        <field name="perm_read" eval="0"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+    
+</odoo>

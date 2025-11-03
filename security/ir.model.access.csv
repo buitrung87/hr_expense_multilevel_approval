@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_expense_approval_history_user,expense.approval.history.user,model_expense_approval_history,base.group_user,1,0,0,0
+access_expense_approval_history_manager,expense.approval.history.manager,model_expense_approval_history,hr_expense.group_hr_expense_manager,1,1,1,1
+access_expense_refuse_wizard_user,expense.refuse.wizard.user,model_expense_refuse_wizard,hr_expense.group_hr_expense_team_approver,1,1,1,1
+access_expense_sendback_wizard_user,expense.sendback.wizard.user,model_expense_sendback_wizard,hr_expense.group_hr_expense_team_approver,1,1,1,1
+access_expense_approval_history_approver,expense.approval.history.approver,model_expense_approval_history,hr_expense.group_hr_expense_team_approver,1,0,1,0

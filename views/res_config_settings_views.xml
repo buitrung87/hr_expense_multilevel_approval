@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.expense.approval</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_expense.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_expense']" position="inside">
+                <block title="Multi-Level Approval" name="ml_approval_block">
+                    <setting string="General Director">
+                        <label for="general_director_id"/>
+                        <div class="text-muted">Designate the General Director for expense approvals</div>
+                        <div class="content-group">
+                            <field name="general_director_id" class="oe_inline"/>
+                        </div>
+                    </setting>
+                    <setting string="Default Approver">
+                        <label for="fallback_approver_id"/>
+                        <div class="text-muted">Fallback approver when hierarchy is incomplete</div>
+                        <div class="content-group">
+                            <field name="fallback_approver_id" class="oe_inline"/>
+                        </div>
+                    </setting>
+                    <setting string="Escalation Timeout">
+                        <label for="escalation_hours"/>
+                        <div class="text-muted">Hours before approval is escalated (default: 48)</div>
+                        <div class="content-group">
+                            <field name="escalation_hours" class="oe_inline"/> hours
+                        </div>
+                    </setting>
+                    <setting string="Auto-create Vendor Bill">
+                        <field name="auto_create_vendor_bill"/>
+                        <label for="auto_create_vendor_bill"/>
+                        <div class="text-muted">Automatically create vendor bill after final approval</div>
+                    </setting>
+                    <setting string="Branch-level Approval">
+                        <label for="is_branch"/>
+                        <div class="text-muted">Enable branch-level routing for approvals</div>
+                        <div class="content-group">
+                            <field name="is_branch" class="oe_inline"/>
+                        </div>
+                    </setting>
+                    <setting string="Accounting Approvers">
+                        <label for="accounting_approver_ids"/>
+                        <div class="text-muted">Select users who approve at the Accounting step</div>
+                        <div class="content-group">
+                            <field name="accounting_approver_ids" widget="many2many_tags"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>

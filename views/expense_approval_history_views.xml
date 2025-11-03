@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_expense_approval_history_tree" model="ir.ui.view">
+        <field name="name">expense.approval.history.tree</field>
+        <field name="model">expense.approval.history</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date" string="Date"/>
+                <field name="sheet_id"/>
+                <field name="user_id"/>
+                <field name="action"/>
+                <field name="approval_step" string="Step"/>
+                <field name="note"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_expense_approval_history_form" model="ir.ui.view">
+        <field name="name">expense.approval.history.form</field>
+        <field name="model">expense.approval.history</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sheet_id"/>
+                            <field name="user_id"/>
+                            <field name="action"/>
+                        </group>
+                        <group>
+                            <field name="approval_step"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+</odoo>

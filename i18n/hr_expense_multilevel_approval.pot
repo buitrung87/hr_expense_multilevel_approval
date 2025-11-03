@@ -1,0 +1,32 @@
+# Translation template for hr_expense_multilevel_approval
+# Generated manually
+
+msgid "Submit (ML)"
+msgstr ""
+
+msgid "Approve (ML)"
+msgstr ""
+
+msgid "Refuse (ML)"
+msgstr ""
+
+msgid "Send Back (ML)"
+msgstr ""
+
+msgid "ML Approval"
+msgstr ""
+
+msgid "Approval History"
+msgstr ""
+
+msgid "Expense ML: Next Step Approver Notification"
+msgstr ""
+
+msgid "Expense ML: Assigned to Accounting"
+msgstr ""
+
+msgid "Expense ML: Refused"
+msgstr ""
+
+msgid "Expense ML: Escalation"
+msgstr ""

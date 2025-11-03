@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Expense Sheet Form View -->
+    <record id="view_hr_expense_sheet_form_approval" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.form.approval</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- =============================================== -->
+            <!-- HIDE ALL BASE ODOO BUTTONS -->
+            <!-- =============================================== -->
+            
+            <!-- Hide base Approve button -->
+            <xpath expr="//button[@name='action_approve_expense_sheets']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Hide base Refuse button -->
+            <xpath expr="//button[@name='action_refuse_expense_sheets']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Hide base Reset to Draft button -->
+            <xpath expr="//button[@name='action_reset_expense_sheets']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- =============================================== -->
+            <!-- ADD HELPER FIELDS (invisible) -->
+            <!-- =============================================== -->
+            
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="approval_step" invisible="1"/>
+                <field name="requester_level" invisible="1"/>
+                <field name="can_approve" invisible="1"/>
+                <field name="is_escalated" invisible="1"/>
+                <field name="team_leader_id" invisible="1"/>
+                <field name="branch_manager_id" invisible="1"/>
+                <field name="general_director_id" invisible="1"/>
+            </xpath>
+            
+            <!-- =============================================== -->
+            <!-- ADD CUSTOM BUTTONS - ONLY 3 BUTTONS -->
+            <!-- =============================================== -->
+            
+            <xpath expr="//button[@name='action_submit_sheet']" position="after">
+                
+                <!-- Custom Approve Button -->
+                <button name="action_approve" 
+                        string="✓ Approve" 
+                        type="object" 
+                        class="oe_highlight"
+                        invisible="not can_approve"
+                        help="Approve and move to next approval step"/>
+                
+                <!-- Custom Refuse Button -->
+                <button name="action_refuse" 
+                        string="✗ Refuse" 
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not can_approve or state != 'submit'"
+                        confirm="This will open a dialog to refuse the expense report. Continue?"
+                        help="Refuse this expense report with reason"/>
+                
+                <!-- Custom Send Back Button -->
+                <button name="action_send_back" 
+                        string="↺ Request Changes" 
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not can_approve or state != 'submit'"
+                        confirm="This will open a dialog to request changes. Continue?"
+                        help="Send back to employee for corrections"/>
+                
+            </xpath>
+            
+            <!-- =============================================== -->
+            <!-- ADD WORKFLOW BANNERS -->
+            <!-- =============================================== -->
+            
+            <xpath expr="//sheet" position="before">
+                
+                <!-- Escalation Warning Banner -->
+                <div class="alert alert-warning" role="alert" 
+                     invisible="not is_escalated"
+                     style="margin-bottom: 10px;">
+                    <strong>⚠ ESCALATED:</strong> This expense report has been waiting for approval longer than expected.
+                </div>
+                
+                <!-- Workflow Progress Banner -->
+                <div class="alert alert-info" role="alert" 
+                     invisible="approval_step == 0"
+                     style="margin-bottom: 10px;">
+                    <strong>📋 Approval Progress:</strong>
+                    <field name="workflow_info" readonly="1" nolabel="1"/>
+                </div>
+                
+            </xpath>
+            
+            <!-- =============================================== -->
+            <!-- ADD APPROVAL WORKFLOW TAB -->
+            <!-- =============================================== -->
+            
+            <xpath expr="//notebook" position="inside">
+                <page string="Approval Workflow" name="approval_workflow">
+                    
+                    <!-- Current Status Group -->
+                    <group>
+                        <group string="Workflow Information">
+                            <field name="requester_level" readonly="1"/>
+                            <field name="approval_step" readonly="1"/>
+                            <field name="last_action_date" readonly="1"/>
+                        </group>
+                        <group string="Current Approvers">
+                            <field name="approver_ids" readonly="1" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Approver Chain Group -->
+                    <group string="Approver Chain">
+                        <group>
+                            <field name="team_leader_id" readonly="1" 
+                                   invisible="requester_level != 'staff'"/>
+                            <field name="branch_manager_id" readonly="1"
+                                   invisible="requester_level == 'branch_manager'"/>
+                        </group>
+                        <group>
+                            <field name="general_director_id" readonly="1"/>
+                            <field name="accounting_approver_ids" readonly="1" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Approval History -->
+                    <separator string="Approval History"/>
+                    <field name="approval_history_ids" readonly="1" context="{'tree_view_ref': 'hr_expense_multilevel_approval.view_expense_approval_history_tree', 'form_view_ref': 'hr_expense_multilevel_approval.view_expense_approval_history_form'}"/>
+                    
+                </page>
+            </xpath>
+            
+        </field>
+    </record>
+    
+    <!-- =============================================== -->
+    <!-- SEARCH FILTERS -->
+    <!-- =============================================== -->
+    
+    <record id="view_hr_expense_sheet_filter_approval" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.filter.approval</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_sheet_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="my_approvals" 
+                        string="⏳ Waiting My Approval"
+                        domain="[('state', '=', 'submit'), ('approver_ids', 'in', [uid])]"/>
+                <filter name="escalated" 
+                        string="⚠ Escalated"
+                        domain="[('is_escalated', '=', True)]"/>
+                <separator/>
+                <filter name="step_1" string="Step 1" domain="[('approval_step', '=', 1)]"/>
+                <filter name="step_2" string="Step 2" domain="[('approval_step', '=', 2)]"/>
+                <filter name="step_3" string="Step 3" domain="[('approval_step', '=', 3)]"/>
+                <filter name="step_4" string="Step 4 (Accounting)" domain="[('approval_step', '=', 4)]"/>
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>
